@@ -1,6 +1,6 @@
 name: Test Self-Hosted Runner
 
-on: workflow_dispatch
+on: push
 
 jobs:
   test:
@@ -13,3 +13,14 @@ jobs:
           echo "Running on: $(hostname)"
           echo "Private IP: $(hostname -I)"
           whoami
+  Artifact:
+    needs: test
+    runs-on: [self-hosted,ec2,linux]
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Artifact
+          path: .
